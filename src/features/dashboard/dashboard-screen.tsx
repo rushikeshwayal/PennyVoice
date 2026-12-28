@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { AppButton, AppCard, AppHeader } from '@/src/components/ui';
+import { AppCard, AppHeader } from '@/src/components/ui';
 import { radius, spacing, theme, typography } from '@/src/theme';
 
 export function DashboardScreen() {
@@ -62,10 +62,6 @@ export function DashboardScreen() {
           Your transactions will appear here once you record your first expense.
         </Text>
       </AppCard>
-
-      <AppButton onPress={() => {}} fullWidth size="large">
-        Add your first expense
-      </AppButton>
       <Text style={styles.footerNote}>PRIVATE BY DESIGN · YOUR DATA STAYS ON THIS DEVICE</Text>
     </ScrollView>
   );
