@@ -158,7 +158,7 @@ private actor FluidSpeechMiniInstaller {
     let handle = try FileHandle(forReadingFrom: archive)
     defer { try? handle.close() }
     var extractedRoot: URL?
-    var fileCount = 0
+    var extractedPaths = Set<String>()
 
     while true {
       guard let header = try handle.read(upToCount: 512), header.count == 512 else { break }
@@ -191,7 +191,6 @@ private actor FluidSpeechMiniInstaller {
         try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         FileManager.default.createFile(atPath: target.path, contents: nil)
         let output = try FileHandle(forWritingTo: target)
-        defer { try? output.close() }
         var remaining = size
         while remaining > 0 {
           let chunkSize = Int(min(remaining, 1024 * 1024))
@@ -201,7 +200,8 @@ private actor FluidSpeechMiniInstaller {
           try output.write(contentsOf: chunk)
           remaining -= Int64(chunk.count)
         }
-        fileCount += 1
+        try output.close()
+        extractedPaths.insert(components.dropFirst().joined(separator: "/"))
       }
       let padding = (512 - (size % 512)) % 512
       if padding > 0 { _ = try handle.read(upToCount: Int(padding)) }
@@ -216,6 +216,11 @@ private actor FluidSpeechMiniInstaller {
     guard manifest.schemaVersion == 1, manifest.modelID == "fluid-parakeet-mini-split4",
           manifest.files.count > 0 else {
       throw NSError(domain: "FluidSpeechMini", code: 9, userInfo: [NSLocalizedDescriptionKey: "Unsupported model manifest."])
+    }
+    let expectedPaths = Set(manifest.files.map(\.path))
+    guard extractedPaths == expectedPaths.union(["manifest.json"]),
+          manifest.files.reduce(Int64(0), { $0 + $1.size }) == 254_089_750 else {
+      throw NSError(domain: "FluidSpeechMini", code: 14, userInfo: [NSLocalizedDescriptionKey: "Archive contents do not match the expected model manifest layout."])
     }
     for entry in manifest.files {
       let parts = entry.path.split(separator: "/")
@@ -232,9 +237,6 @@ private actor FluidSpeechMiniInstaller {
       guard hex == entry.sha256.lowercased() else {
         throw NSError(domain: "FluidSpeechMini", code: 12, userInfo: [NSLocalizedDescriptionKey: "Model file checksum verification failed: \(entry.path)"])
       }
-    }
-    guard fileCount == manifest.files.count else {
-      throw NSError(domain: "FluidSpeechMini", code: 13, userInfo: [NSLocalizedDescriptionKey: "Archive contains unexpected or missing files."])
     }
   }
 
