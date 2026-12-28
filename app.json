@@ -35,7 +35,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "./plugins/with-fluid-audio"
     ],
     "experiments": {
       "typedRoutes": true,
