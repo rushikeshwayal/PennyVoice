@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 
 import { getCategories, getExpenses } from '@/src/features/expenses/services/expense-service';
 import type { Expense, ExpenseCategory } from '@/src/features/expenses/types/expense';
@@ -22,7 +23,9 @@ export function useExpenses() {
     }
   }, []);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  useFocusEffect(useCallback(() => {
+    void refresh();
+  }, [refresh]));
 
   return { expenses, categories, loading, error, refresh };
 }
