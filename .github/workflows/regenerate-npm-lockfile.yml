@@ -1,4 +1,4 @@
-name: Regenerate npm lockfile
+name: Regenerate npm lockfile # one-time repair
 
 on:
   push:
