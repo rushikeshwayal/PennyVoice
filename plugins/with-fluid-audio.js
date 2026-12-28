@@ -24,15 +24,11 @@ module.exports = function withFluidAudio(config) {
       (key) => !key.endsWith('_comment')
     );
     const rootProject = projectSection[projectUuid];
-    const nativeTargetSection = objects.PBXNativeTarget || {};
-    const nativeTargetEntry = Object.entries(nativeTargetSection).find(
-      ([key, entry]) =>
-        !key.endsWith('_comment') &&
-        entry?.isa === 'PBXNativeTarget' &&
-        entry?.productType === 'com.apple.product-type.application'
-    );
+    // xcode's getFirstTarget() already returns the target object in firstTarget.
+    // Do not look it up again by UUID: the returned target object has no uuid field.
+    const nativeTarget = project.getFirstTarget()?.firstTarget;
 
-    if (!rootProject || !nativeTargetEntry) {
+    if (!rootProject || !nativeTarget) {
       throw new Error('FluidAudio: could not locate the Xcode project or app target.');
     }
 
@@ -83,7 +79,6 @@ module.exports = function withFluidAudio(config) {
       };
     }
 
-    const [nativeTargetUuid, nativeTarget] = nativeTargetEntry;
     nativeTarget.packageProductDependencies = nativeTarget.packageProductDependencies || [];
     if (!nativeTarget.packageProductDependencies.includes(productUuid)) {
       nativeTarget.packageProductDependencies.push(productUuid);
