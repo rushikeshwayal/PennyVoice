@@ -27,7 +27,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isValidDate(value: string): boolean {
-  return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const [, year, month, day] = match;
+  const parsed = new Date(Number(year), Number(month) - 1, Number(day));
+  return parsed.getFullYear() === Number(year)
+    && parsed.getMonth() === Number(month) - 1
+    && parsed.getDate() === Number(day);
 }
 
 function validateExpense(value: unknown): value is Expense {
@@ -205,7 +211,7 @@ export async function createExpenseCsvFile(): Promise<string> {
   const categories = new Map(store.categories.map((category) => [category.id, category.name]));
   const escapeCsv = (value: string | number): string => {
     const text = String(value);
-    return /[",\\r\\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    return /[",\r\n]/.test(text) ? \`"\${text.replace(/"/g, '""')}"\` : text;
   };
   const rows = [
     ['Date', 'Title', 'Category', 'Amount (INR)', 'Notes'],
@@ -217,7 +223,7 @@ export async function createExpenseCsvFile(): Promise<string> {
       expense.notes ?? '',
     ]),
   ];
-  const csv = '\\uFEFF' + rows.map((row) => row.map(escapeCsv).join(',')).join('\\r\\n');
+  const csv = '\uFEFF' + rows.map((row) => row.map(escapeCsv).join(',')).join('\r\n');
   const uri = getDocumentUri(`pennyvoice-expenses-${new Date().toISOString().slice(0, 10)}.csv`);
   await FileSystem.writeAsStringAsync(uri, csv);
   return uri;
