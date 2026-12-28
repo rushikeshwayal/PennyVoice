@@ -26,6 +26,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-app-intents",
       [
         "expo-splash-screen",
         {
@@ -36,7 +37,10 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "inlineModules": {
+        "watchedDirectories": ["app-intents"]
+      }
     }
   }
 }
