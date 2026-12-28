@@ -218,8 +218,7 @@ private actor FluidSpeechMiniInstaller {
       throw NSError(domain: "FluidSpeechMini", code: 9, userInfo: [NSLocalizedDescriptionKey: "Unsupported model manifest."])
     }
     let expectedPaths = Set(manifest.files.map(\.path))
-    guard extractedPaths == expectedPaths.union(["manifest.json"]),
-          manifest.files.reduce(Int64(0), { $0 + $1.size }) == 254_089_750 else {
+    guard extractedPaths == expectedPaths.union(["manifest.json"]) else {
       throw NSError(domain: "FluidSpeechMini", code: 14, userInfo: [NSLocalizedDescriptionKey: "Archive contents do not match the expected model manifest layout."])
     }
     for entry in manifest.files {
