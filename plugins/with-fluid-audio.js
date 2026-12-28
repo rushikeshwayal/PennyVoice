@@ -12,7 +12,7 @@ function ensureSection(objects, name) {
 }
 
 function getSectionEntry(section, uuid) {
-  return section[uuid] ?? section[`${uuid}_comment'];
+  return section[uuid] ?? section[`${uuid}_comment`];
 }
 
 module.exports = function withFluidAudio(config) {
