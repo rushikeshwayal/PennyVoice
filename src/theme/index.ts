@@ -1,4 +1,4 @@
-import { radius, spacing, typography } from '@/src/theme/tokens';
+import { lightTheme, radius, spacing, typography } from '@/src/theme/tokens';
 
 export { colors, darkTheme, lightTheme, radius, spacing, typography } from '@/src/theme/tokens';
 export type { AppColors, ColorScheme } from '@/src/theme/tokens';
