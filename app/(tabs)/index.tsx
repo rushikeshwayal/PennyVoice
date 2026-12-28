@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { radius, spacing, theme, typography } from '@/src/theme';
+
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
@@ -35,91 +37,91 @@ export default function HomeScreen() {
   );
 }
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F7F8F5',
-    paddingHorizontal: 24,
-    paddingTop: 72,
-    paddingBottom: 28,
+    backgroundColor: theme.colors.background,
+    paddingHorizontal: spacing['2xl'],
+    paddingTop: spacing['7xl'],
+    paddingBottom: spacing.xl + spacing.sm,
   },
   content: {
     flex: 1,
     justifyContent: 'center',
-    gap: 48,
+    gap: spacing['5xl'],
   },
   brandMark: {
     width: 52,
     height: 52,
-    borderRadius: 18,
-    backgroundColor: '#174D3A',
+    borderRadius: radius.lg,
+    backgroundColor: theme.colors.brand,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandMarkInner: {
     width: 17,
     height: 17,
-    borderRadius: 6,
+    borderRadius: radius.sm - 2,
     borderWidth: 2,
-    borderColor: '#FFFFFF',
+    borderColor: theme.colors.surface,
     transform: [{ rotate: '45deg' }],
   },
   copy: {
-    gap: 18,
+    gap: spacing.lg + 2,
   },
   eyebrow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginBottom: 14,
+    gap: spacing.sm,
+    marginBottom: spacing.md + 2,
   },
   eyebrowDot: {
     width: 7,
     height: 7,
-    borderRadius: 4,
-    backgroundColor: '#3D8B68',
+    borderRadius: radius.full,
+    backgroundColor: theme.colors.brandAccent,
   },
   eyebrowText: {
-    color: '#557064',
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 1.4,
+    color: theme.colors.brandMuted,
+    fontSize: typography.size.xs,
+    fontWeight: typography.weight.bold,
+    letterSpacing: typography.letterSpacing.wide,
   },
   title: {
-    color: '#173D30',
-    fontSize: 42,
-    fontWeight: '700',
-    letterSpacing: -1.8,
+    color: theme.colors.textStrong,
+    fontSize: typography.size.display,
+    fontWeight: typography.weight.bold,
+    letterSpacing: typography.letterSpacing.tight,
+    lineHeight: typography.lineHeight.display,
   },
   description: {
     maxWidth: 300,
-    color: '#64746C',
-    fontSize: 17,
-    lineHeight: 26,
+    color: theme.colors.textMuted,
+    fontSize: typography.size.xl,
+    lineHeight: typography.lineHeight.xl,
   },
   emptyState: {
-    padding: 22,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFF',
+    padding: spacing['2xl'] - 2,
+    borderRadius: radius.xl,
+    backgroundColor: theme.colors.surface,
     borderWidth: 1,
-    borderColor: '#E8ECE7',
-    gap: 8,
+    borderColor: theme.colors.border,
+    gap: spacing.sm,
   },
   emptyStateTitle: {
-    color: '#203D31',
-    fontSize: 16,
-    fontWeight: '600',
+    color: theme.colors.text,
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.semibold,
   },
   emptyStateDescription: {
-    color: '#7A8880',
-    fontSize: 14,
-    lineHeight: 21,
+    color: theme.colors.textSubtle,
+    fontSize: typography.size.md,
+    lineHeight: typography.lineHeight.md,
   },
   footer: {
-    color: '#98A39C',
-    fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 1.8,
+    color: theme.colors.textDisabled,
+    fontSize: typography.size.xs,
+    fontWeight: typography.weight.semibold,
+    letterSpacing: typography.letterSpacing.wider,
   },
 });
