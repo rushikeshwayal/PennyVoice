@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
@@ -35,7 +35,6 @@ export default function HomeScreen() {
   );
 }
 
-import { Text } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
