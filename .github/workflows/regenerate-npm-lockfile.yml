@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Regenerate package lock
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify clean npm install
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
       - name: Commit lockfile
         run: |
           if git diff --quiet -- package-lock.json; then
