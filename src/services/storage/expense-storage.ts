@@ -211,7 +211,7 @@ export async function createExpenseCsvFile(): Promise<string> {
   const categories = new Map(store.categories.map((category) => [category.id, category.name]));
   const escapeCsv = (value: string | number): string => {
     const text = String(value);
-    return /[",\r\n]/.test(text) ? \`"\${text.replace(/"/g, '""')}"\` : text;
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   };
   const rows = [
     ['Date', 'Title', 'Category', 'Amount (INR)', 'Notes'],
