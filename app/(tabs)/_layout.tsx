@@ -1,16 +1,22 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
 
+import { theme, typography } from '@/src/theme';
+
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#174D3A',
-        tabBarInactiveTintColor: '#8A968F',
+        tabBarActiveTintColor: theme.colors.brand,
+        tabBarInactiveTintColor: theme.colors.tabInactive,
+        tabBarLabelStyle: {
+          fontSize: typography.size.xs,
+          fontWeight: typography.weight.medium,
+        },
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
-          borderTopColor: '#E8ECE7',
+          backgroundColor: theme.colors.surface,
+          borderTopColor: theme.colors.border,
           elevation: 0,
           shadowOpacity: 0,
         },
