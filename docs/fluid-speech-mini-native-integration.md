@@ -13,6 +13,12 @@
 
 The React Native wrapper is deliberately not used: its default initializer selects Parakeet v3, not Fluid Speech Mini.
 
+## Native dependency wiring
+
+`FluidSpeechMini` is an Expo module compiled as a CocoaPods target. Its podspec declares the FluidAudio Swift package through React Native 0.88's `spm_dependency` helper. This is important: attaching FluidAudio only to the host app target does not make the Swift module importable from the separate `FluidSpeechMini` pod target.
+
+Expo SDK 58 includes the autolinking support needed to preserve pods that resolve Swift packages through `spm_dependency` when precompiled modules are enabled. The app-target Xcode project mutation plugin is not used.
+
 ## Local module API
 
 The local Expo module is registered from `modules/fluid-speech-mini`.
@@ -35,4 +41,4 @@ The model remains in Application Support, outside the application bundle. No spe
 
 ## Build and validation status
 
-This change has not yet been compiled with Xcode or tested on an iPhone. The Swift Package Manager project-injection hook, FluidAudio linking, Core ML model load, and actual audio transcription must be verified in an iOS build. Do not treat this bridge as production-ready until those checks pass.
+The iOS build has reached Xcode compilation, but FluidAudio was previously linked only to the host app target and could not be imported by the `FluidSpeechMini` pod target. The podspec now declares the package dependency on the pod target itself. This wiring still requires an EAS/Xcode build to verify compilation, model loading, and actual audio transcription.
