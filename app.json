@@ -8,7 +8,8 @@
     "scheme": "pennyvoice",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "deploymentTarget": "18.0"
     },
     "android": {
       "adaptiveIcon": {
@@ -34,12 +35,15 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "./plugins/with-fluid-audio"
     ],
     "experiments": {
       "typedRoutes": true,
       "inlineModules": {
-        "watchedDirectories": ["app-intents"]
+        "watchedDirectories": [
+          "app-intents"
+        ]
       }
     }
   }
