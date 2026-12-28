@@ -10,7 +10,7 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Use **Expo Router** for all navigation. Routes live in the existing root `app/` directory — every route file there is a screen, and `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) under `src/`. Do not move the existing Expo Router directory to `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
@@ -22,6 +22,18 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 Run EAS CLI as `bunx eas-cli <command>` in Bun projects or `npx eas-cli@latest <command>` otherwise. Use that form wherever the docs show `eas <command>`.
 Docs: https://docs.expo.dev/eas/index.md
+
+## PennyVoice architecture and code conventions
+
+- Use the feature-based structure documented in `docs/architecture.md`.
+- Keep route files in `app/`; feature implementation belongs in `src/features/`.
+- Shared, feature-agnostic UI belongs in `src/components/ui/`.
+- Use TypeScript strict mode and avoid explicit `any`.
+- Formatting: Prettier, 2-space indentation, single quotes, semicolons, ES5 trailing commas, 100-character print width, LF line endings.
+- Naming: PascalCase for React components and types; camelCase for variables/functions; kebab-case for filenames; UPPER_SNAKE_CASE for true global constants.
+- Use `StyleSheet.create` for React Native styles and shared theme tokens instead of scattered hard-coded colors.
+- Keep business logic and persistence out of route components.
+- Create directories when the first real file is added; do not add empty placeholder directories.
 
 ## Rules
 
