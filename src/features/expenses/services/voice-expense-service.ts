@@ -1,5 +1,5 @@
 import { readExpenseStore, writeExpenseStore } from '@/src/services/storage/expense-storage';
-import type { Expense, ExpenseDraft } from '@/src/features/expenses/types/expense';
+import type { Expense } from '@/src/features/expenses/types/expense';
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
   food: ['food', 'lunch', 'dinner', 'breakfast', 'snack', 'coffee', 'tea', 'restaurant'],
